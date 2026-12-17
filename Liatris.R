@@ -53,7 +53,7 @@ for (species in species_list) {
   if (file.exists(search_fn)) {
     load(search_fn)
   } else {
-    taxon_name <- paste0("Liatris ", gsub("\\.", " ", species))  # Correct formatting
+    taxon_name <- paste0("Liatris ", sub("^L\\.", "", species))  # Correct formatting
     inat_df_name <- paste0("inat_", species, "_df")
     assign(inat_df_name, get_inat_obs(bounds = FL_bb[c(2,1,4,3)],
                                       taxon_name = taxon_name,
@@ -71,7 +71,7 @@ for (species in species_list) {
            select(longitude, latitude, datetime, common_name, scientific_name, 
                   image_url, user_login) %>%
            st_as_sf(coords = c("longitude", "latitude"), crs = 4326) %>%
-           st_intersection(FL_sf) %>%
+           st_filter(FL_sf) %>%
            mutate(popup_html = paste0("<p><b>", common_name, "</b><br/>",
                                       "<i>", scientific_name, "</i></p>",
                                       "<p>Observed: ", datetime, "<br/>",
